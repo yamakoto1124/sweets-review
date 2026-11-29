@@ -20,6 +20,15 @@
 
           <%= form_with model: @post do |f| %>
             <div class="mb-3">
+              <%= f.label :genre_id, "ジャンル", class: "form-label fw-bold" %>
+              <%= f.collection_select :genre_id, Genre.all, :id, :genre_name, { include_blank: "ジャンルを選択してください" }, { required: true, class: "form-select" } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :image, "スイーツ画像", class: "form-label fw-bold" %>
+              <%= f.file_field :image, accept: "image/*", class: "form-control" %>
+            </div>
+
               <%= f.label :title, "タイトル", class: "form-label fw-bold" %>
               <%= f.text_field :title, required: true, class: "form-control" %>
             </div>
