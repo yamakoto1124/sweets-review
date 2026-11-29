@@ -6,6 +6,7 @@ class Post < ApplicationRecord
   validates :body, presence: true #タイトルとボディを入れてね
 
   has_many :post_comments, dependent: :destroy
+  has_one_attached :image
 
 def self.looks(search, word)
     if search == "perfect_match"
