@@ -1,27 +1,52 @@
-<%= form_with model: @user do |f| %> 
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-7">
+      <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="text-center fw-bold mb-4" style="color: #5c3a21;">
+            <i class="fa-solid fa-user-pen me-2 text-warning"></i>プロフィール編集
+          </h2>
 
-  <div>
-    <%= f.label :last_name, "姓" %>
-    <%= f.text_field :last_name %>
-  </div>
-   <div>
-    <%= f.label :first_name, "名" %>
-    <%= f.text_field :first_name, required: true %>
-  </div>
+          <%= form_with model: @user do |f| %>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <%= f.label :last_name, "姓", class: "form-label fw-bold" %>
+                <%= f.text_field :last_name, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :first_name, "名", class: "form-label fw-bold" %>
+                <%= f.text_field :first_name, required: true, class: "form-control" %>
+              </div>
+            </div>
 
-  <div>
-    <%= f.label :last_name_kana, "セイ（カナ）" %>
-    <%= f.text_field :last_name_kana, required: true %>
-  </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <%= f.label :last_name_kana, "セイ（カナ）", class: "form-label fw-bold" %>
+                <%= f.text_field :last_name_kana, required: true, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :first_name_kana, "メイ（カナ）", class: "form-label fw-bold" %>
+                <%= f.text_field :first_name_kana, required: true, class: "form-control" %>
+              </div>
+            </div>
 
-  <div>
-    <%= f.label :first_name_kana, "メイ（カナ）" %>
-    <%= f.text_field :first_name_kana, required: true %>
-  </div>
-  <div>
-    <%= f.label :email_address, "メールアドレス" %>
-    <%= f.email_field :email_address %>
-  </div>
+            <div class="mb-4">
+              <%= f.label :email_address, "メールアドレス", class: "form-label fw-bold" %>
+              <%= f.email_field :email_address, class: "form-control" %>
+            </div>
 
-<%= f.submit "保存"  %>  
-<% end %>
+            <div class="d-grid mb-3">
+              <%= f.submit "保存", class: "btn btn-warning fw-bold text-dark py-2" %>
+            </div>
+          <% end %>
+
+          <div class="text-center mt-3">
+            <%= link_to user_path(@user), class: "text-decoration-none text-secondary small" do %>
+              <i class="fa-solid fa-arrow-left me-1"></i>マイページに戻る
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
