@@ -17,6 +17,6 @@ class Admin::SessionsController < ApplicationController
 
   def destroy
     session.delete(:admin_id)
-    redirect_to new_admin_session_path, notice: "ログアウトしました", status: :see_other
+    redirect_to admin_new_session_path, notice: "ログアウトしました", status: :see_other
   end
 end
