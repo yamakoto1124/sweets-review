@@ -4,10 +4,6 @@
     <%= button_to "管理者ログアウト", admin_destroy_session_path, method: :delete, class: "btn btn-outline-secondary btn-sm" %>
   </div>
 
-  <% if flash[:notice] %>
-    <div class="alert alert-success"><%= flash[:notice] %></div>
-  <% end %>
-
   <table class="table table-hover">
     <thead>
       <tr>
