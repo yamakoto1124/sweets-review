@@ -10,11 +10,11 @@ class Post < ApplicationRecord
 def self.looks(search, word)
     if search == "perfect_match"
       Post.where("title LIKE ?", "#{word}")
-    elseif search == "forward_match"
+    elsif search == "forward_match"
       Post.where("title LIKE ?", "#{word}%")
-    elseif search == "backward_match"
+    elsif search == "backward_match"
       Post.where("title LIKE ?", "%#{word}")
-    elseif search == "partial_match"
+    elsif search == "partial_match"
       Post.where("title LIKE ?", "%#{word}%")
     else
       Post.all
