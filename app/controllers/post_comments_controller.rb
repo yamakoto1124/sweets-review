@@ -3,8 +3,11 @@ class PostCommentsController < ApplicationController
     post = Post.find(params[:post_id])
     comment = Current.user.post_comments.new(post_comment_params)
     comment.post_id = post.id
-    comment.save
-    redirect_to post_path(post)
+    if comment.save
+      redirect_to post_path(post), notice: "コメントを投稿しました"
+    else
+      redirect_to post_path(post), alert: "コメントを入力してください"
+    end
   end
 
   def destroy 
