@@ -43,7 +43,7 @@ class PostsController < ApplicationController
   def destroy
     @post = Post.find(params[:id])
     @post.destroy
-    redirect_to user_path, notice: "投稿を削除しました。", status: :see_other
+    redirect_to user_path(Current.user), notice: "投稿を削除しました。", status: :see_other
   end
 
   private
