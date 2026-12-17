@@ -24,7 +24,12 @@ class PostsController < ApplicationController
 
   def show
     @post = Post.find(params[:id])
+    @post.increment!(:view_count)
     @post_comment = PostComment.new
+  end
+
+  def ranking
+    @posts = Post.order(view_count: :desc).limit(10)
   end
 
   def edit

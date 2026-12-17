@@ -1,7 +1,6 @@
 Rails.application.routes.draw do
   get "search" => "searches#search"
   
-  
   resources :users, only: [:new, :create, :show, :edit, :update, :destroy] , path: 'users', path_names: { new: 'sign_up' }
   resource :session
   resources :passwords, param: :token
@@ -21,6 +20,9 @@ Rails.application.routes.draw do
   root "homes#top"
   get "about" => "homes#about", as: :about
   resources :posts , only: [:new, :create, :index, :show, :edit, :update, :destroy] do
+    collection do
+      get 'ranking'
+    end
     resources :post_comments, only: [:create, :destroy]
   end
 
