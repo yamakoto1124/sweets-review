@@ -9,6 +9,16 @@
           <%= link_to post.title, post_path(post), class: "fw-bold text-decoration-none" %>
           <span class="text-muted ms-2">投稿者：<%= post.user.last_name %> <%= post.user.first_name %></span>
         </div>
+
+
+        <div class="mb-3">
+            <span class="fw-bold" style="color: #5c3a21;">甘さ：</span>
+            <span class="text-warning fs-5">
+              <%= "★" * post.sweetness %><%= "☆" * (5 - post.sweetness) %>
+            </span>
+            <span class="text-muted small">（<%= post.sweetness %> / 5）</span>
+        </div>
+
         <div class="text-muted">
           閲覧数：<%= post.view_count %> 回
         </div>

@@ -8,6 +8,8 @@ class Post < ApplicationRecord
   has_many :post_comments, dependent: :destroy
   has_one_attached :image
 
+  validates :sweetness, presence: true, inclusion: { in: 1..5 }
+
 def self.looks(search, word)
     if search == "perfect_match"
       Post.where("title LIKE ?", "#{word}")
