@@ -33,7 +33,20 @@
                   ["4（甘い）", 4],
                   ["5（かなり甘い）", 5]
                   ], {}, class: "form-select" %>
+            </div>
+
+            <div class="mb-3">
+                 <label class="form-label d-block">食感タグ（複数選択可）</label>
+             <div class="d-flex flex-wrap gap-3">
+                  <%= f.collection_check_boxes :tag_ids, Tag.all, :id, :name do |b| %>
+              <div class="form-check">
+                  <%= b.check_box class: "form-check-input" %>
+                  <%= b.label class: "form-check-label" %>
               </div>
+                  <% end %>
+             </div>
+            </div>
+
 
             <div class="mb-3">
               <%= f.label :image, "スイーツ画像", class: "form-label fw-bold" %>
