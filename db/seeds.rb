@@ -32,6 +32,10 @@ end
   Genre.find_or_create_by!(genre_name: name)
  end
 
+ ["ふわふわ", "もちもち", "サクサク", "しっとり", "とろとろ", "カリカリ"].each do |tag_name|
+  Tag.find_or_create_by!(name: tag_name)
+end
+
 # 3. テストレビュー投稿の作成
 Post.find_or_create_by!(title: "濃厚なめらかカスタードプリン") do |post|
   post.body = "卵のコクがしっかりしていて、カラメルのほろ苦さと相性抜群でした！"

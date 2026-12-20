@@ -35,6 +35,14 @@
             <span class="text-muted small">（<%= @post.sweetness %> / 5）</span>
           </div>
 
+          <% if @post.tags.any? %>
+          <div class="mb-3 d-flex flex-wrap gap-2">
+               <% @post.tags.each do |tag| %>
+               <span class="badge rounded-pill bg-light text-dark border">#<%= tag.name %></span>
+               <% end %>
+          </div>
+               <% end %>
+
           <div class="p-4 rounded-3 mb-4" style="background-color: #fff8ee; border: 1px solid #f0e2d0; line-height: 1.8;">
             <%= simple_format(@post.body, class: "mb-0") %>
           </div>
