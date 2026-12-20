@@ -25,6 +25,17 @@
             </div>
 
             <div class="mb-3">
+              <%= f.label :sweetness, "甘さレベル", class: "form-label" %>
+              <%= f.select :sweetness, [
+                  ["1（控えめ）", 1],
+                  ["2（やや控えめ）", 2],
+                  ["3（普通）", 3],
+                  ["4（甘い）", 4],
+                  ["5（かなり甘い）", 5]
+                  ], {}, class: "form-select" %>
+              </div>
+
+            <div class="mb-3">
               <%= f.label :image, "スイーツ画像", class: "form-label fw-bold" %>
               <%= f.file_field :image, accept: "image/*", class: "form-control" %>
             </div>

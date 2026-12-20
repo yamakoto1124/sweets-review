@@ -54,7 +54,7 @@ class PostsController < ApplicationController
   private
 
   def post_params
-    params.require(:post).permit(:title, :body, :genre_id, :image)
+    params.require(:post).permit(:title, :body, :genre_id, :image, :sweetness)
   end
 
   def ensure_correct_user

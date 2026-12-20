@@ -27,6 +27,14 @@
              </div>
             <% end %>
 
+          <div class="mb-3">
+            <span class="fw-bold" style="color: #5c3a21;">甘さ：</span>
+            <span class="text-warning fs-5">
+              <%= "★" * @post.sweetness %><%= "☆" * (5 - @post.sweetness) %>
+            </span>
+            <span class="text-muted small">（<%= @post.sweetness %> / 5）</span>
+          </div>
+
           <div class="p-4 rounded-3 mb-4" style="background-color: #fff8ee; border: 1px solid #f0e2d0; line-height: 1.8;">
             <%= simple_format(@post.body, class: "mb-0") %>
           </div>
