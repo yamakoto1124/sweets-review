@@ -103,11 +103,11 @@
         <% if authenticated? %>
           <div class="d-flex justify-content-center mb-4">
             <%= form_with url: search_path, local: true, method: :get, class: "d-flex flex-wrap gap-2 justify-content-center" do |f| %>
-              <%= f.text_field :word, placeholder: "キーワードを入力", class: "form-control form-control-sm w-auto" %>
-              <%= f.select :range, options_for_select([['User'], ['Post']]), {}, class: "form-select form-select-sm w-auto" %>
-              <%= f.select :search, options_for_select([["完全一致","perfect_match"], ["前方一致","forward_match"], ["後方一致","backward_match"], ["部分一致","partial_match"]]), {}, class: "form-select form-select-sm w-auto" %>
-              <%= f.submit "検索", class: "btn btn-primary btn-sm" %>
-            <% end %>
+            <%= f.text_field :word, placeholder: "キーワードを入力", class: "form-control form-control-sm w-auto" %>
+            <%= f.select :range, options_for_select([['User', 'User'], ['Post', 'Post'], ['食感タグ', 'Tag']]), {}, class: "form-select form-select-sm w-auto" %>
+            <%= f.select :search, options_for_select([["完全一致","perfect_match"], ["前方一致","forward_match"], ["後方一致","backward_match"], ["部分一致","partial_match"]]), {}, class: "form-select form-select-sm w-auto" %>
+            <%= f.submit "検索", class: "btn btn-primary btn-sm" %>
+             <% end %>
           </div>
         <% end %>
       </div>
