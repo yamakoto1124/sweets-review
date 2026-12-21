@@ -25,4 +25,18 @@ def self.looks(search, word)
       Post.all
     end
   end
+
+  def self.search_by_tag(search, word)
+    if search == "perfect_match"
+      joins(:tags).where(tags: { name: word }).distinct
+    elsif search == "forward_match"
+      joins(:tags).where("tags.name LIKE ?", "#{word}%").distinct
+    elsif search == "backward_match"
+      joins(:tags).where("tags.name LIKE ?", "%#{word}").distinct
+    elsif search == "partial_match"
+      joins(:tags).where("tags.name LIKE ?", "%#{word}%").distinct
+    else
+      all
+    end
+  end
 end
